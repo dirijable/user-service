@@ -2,14 +2,17 @@ package com.dirijable.userservice.db.repository;
 
 import com.dirijable.userservice.db.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 
-public interface UserRepository extends JpaRepository<User, Long> {
+public interface UserRepository extends JpaRepository<User, Long>, JpaSpecificationExecutor<User> {
 
+    @Modifying
     @Query("""
-            UPDATE Card c
-            SET c.active = :status
-            WHERE c.id = :id
+            UPDATE User u
+            SET u.active = :status
+            WHERE u.id = :id
             """)
     void updateStatusById(Long id, boolean status);
 
