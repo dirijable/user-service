@@ -23,4 +23,6 @@ public interface UserRepository extends JpaRepository<User, Long>, JpaSpecificat
             """,
             nativeQuery = true)
     Long countCardsByUserid(Long userId);
+
+    boolean existsByEmail(String email);
 }
